@@ -3,6 +3,7 @@ require("nvim-treesitter").install {
   "css",
   "diff",
   "gdscript",
+  "gitcommit",
   "html",
   "javascript",
   "json",
