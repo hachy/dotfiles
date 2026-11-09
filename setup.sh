@@ -1,30 +1,35 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-DOT_FILES=(.zshrc)
-DIRS=(nvim git alacritty tmux zellij)
+set -euo pipefail
 
-NC='\033[0m'
-BWhite='\033[1;37m'
-BGreen='\033[1;32m'
+DOTFILES_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-for file in ${DOT_FILES[@]}
-do
-  if [ -L $HOME/$file ]; then
-    echo -e "${BWhite}$file${NC} already exists."
-  else
-    ln -s $HOME/dotfiles/$file $HOME/$file
-    echo -e "Create symlink for ${BGreen}$file${NC}"
-  fi
-done
+link() {
+    local src="$1"
+    local dest="$2"
 
-for dir in ${DIRS[@]}
-do
-  if [ -L $HOME/.config/$dir ]; then
-    echo -e "${BWhite}.config/$dir${NC} already exists."
-  else
-    ln -s $PWD/config/$dir $HOME/.config/$dir
-    echo -e "Create symlink for ${BGreen}.config/$dir${NC}"
-  fi
-done
+    mkdir -p "$(dirname "$dest")"
 
-ln -s $PWD/config/starship.toml $HOME/.config/starship.toml
+    if [[ -L "$dest" && "$(readlink "$dest")" == "$src" ]]; then
+        echo "Already linked: $dest"
+        return
+    fi
+
+    if [[ -e "$dest" || -L "$dest" ]]; then
+        echo "Skipped: $dest already exists"
+        return 0
+    fi
+
+    ln -s "$src" "$dest"
+    echo "Linked: $dest -> $src"
+}
+
+link "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
+link "$DOTFILES_DIR/config/starship.toml" "$HOME/.config/starship.toml"
+link "$DOTFILES_DIR/config/alacritty" "$HOME/.config/alacritty"
+link "$DOTFILES_DIR/config/git" "$HOME/.config/git"
+link "$DOTFILES_DIR/config/nvim" "$HOME/.config/nvim"
+link "$DOTFILES_DIR/config/xremap" "$HOME/.config/xremap"
+link "$DOTFILES_DIR/config/zellij" "$HOME/.config/zellij"
+
+echo "Setup completed!"
