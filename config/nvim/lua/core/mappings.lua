@@ -26,7 +26,16 @@ vim.keymap.set("n", "n", "nzz")
 vim.keymap.set("n", "N", "Nzz")
 
 vim.keymap.set({ "n", "v" }, "<C-h>", "<Home>")
-vim.keymap.set({ "n", "v" }, "<C-l>", "<End>")
+vim.keymap.set({ "n", "v" }, "<C-l>", function()
+  local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+  local cursors = mc_ns and vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, {})
+
+  if cursors and #cursors > 0 then
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  else
+    vim.cmd "normal! $"
+  end
+end)
 
 -- hjkl in insert mode
 local function feedkeys(keys)
@@ -76,7 +85,6 @@ vim.keymap.set("i", "<C-c>", "<Esc>")
 vim.keymap.set({ "i", "n", "v" }, "<F1>", "<Esc>")
 
 vim.keymap.set("n", "ZZ", "<Nop>")
-vim.keymap.set("n", "Q", "<Nop>")
 vim.keymap.set("n", "q", "<Nop>")
 vim.keymap.set({ "n", "i", "v" }, "<C-z>", "<Nop>")
 
