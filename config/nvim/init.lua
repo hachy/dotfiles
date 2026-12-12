@@ -161,14 +161,6 @@ local lazy_plugins = {
           feedkeys "<Down>"
         end
       end, { silent = true })
-
-      vim.keymap.set({ "i", "s" }, "<C-e>", function()
-        if ls.choice_active() then
-          ls.change_choice(1)
-        else
-          feedkeys "<C-e>"
-        end
-      end, { silent = true })
     end,
   },
 
