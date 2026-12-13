@@ -40,7 +40,7 @@
   ds = ! git diff | delta --side-by-side
   dc = diff --cached
   dcs = ! git diff --cached | delta --side-by-side
-  l = ! git log --pretty='%C(auto)%h %C(auto)%d %Creset%s %C(green dim)%aN %C(magenta dim)%cd' --graph --date=relative --all -n $(( $(tput lines) - 4 ))
+  l = ! git log --pretty='%C(auto)%h %C(auto)%d %Creset%s %C(green dim)%aN %C(magenta dim)%cd' --graph --date=relative -n $(( $(tput lines) - 4 ))
   ls = log --stat
   lp = log --oneline -p
   ignore = update-index --assume-unchanged
