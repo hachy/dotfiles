@@ -6,6 +6,7 @@ require("conform").setup {
     css = { "biome" },
     gdscript = { "gdformat" },
     go = { "gofmt" },
+    html = { "prettier" },
     javascript = { "biome" },
     json = { "biome" },
     lua = { "stylua" },
