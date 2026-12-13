@@ -1,3 +1,5 @@
+vim.pack.add { vim.fn.expand "file://$HOME/ghq/github.com/hachy/cmdpalette.nvim" }
+
 require("cmdpalette").setup {
   buf = {
     filetype = "cmdpalette",
