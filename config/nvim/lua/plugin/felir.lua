@@ -1,4 +1,5 @@
-vim.pack.add { vim.fn.expand "file://$HOME/ghq/github.com/hachy/felir.nvim" }
+local path = vim.fn.expand "~/ghq/github.com/hachy/felir.nvim"
+vim.opt.rtp:prepend(path)
 
 require("felir").setup {}
 

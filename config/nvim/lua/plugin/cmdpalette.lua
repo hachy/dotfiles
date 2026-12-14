@@ -1,4 +1,5 @@
-vim.pack.add { vim.fn.expand "file://$HOME/ghq/github.com/hachy/cmdpalette.nvim" }
+local path = vim.fn.expand "~/ghq/github.com/hachy/cmdpalette.nvim"
+vim.opt.rtp:prepend(path)
 
 require("cmdpalette").setup {
   buf = {

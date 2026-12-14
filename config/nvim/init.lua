@@ -6,7 +6,8 @@ require "core/options"
 require "core/lsp"
 require "core/diagnostic"
 
-vim.pack.add { vim.fn.expand "file://$HOME/ghq/github.com/hachy/eva01.vim" }
+local path = vim.fn.expand "~/ghq/github.com/hachy/eva01.vim"
+vim.opt.rtp:prepend(path)
 vim.cmd.colorscheme "eva01-LCL"
 
 require "plugin"
